@@ -330,3 +330,10 @@ Alejandro no quedó conforme con el concepto galaxia/órbita ni con sus animacio
 - **Foto sin fondo:** `public/alejandro-recorte.webp`, recortada en local con el modelo u2net (onnxruntime-node). La foto original sigue en `public/alejandro.webp` para la imagen al compartir en redes.
 - **Quién soy + IA (2026-12-08):** nueva sección «Quién soy» (`#sobre-mi`) después de Proyectos, escrita solo con datos confirmados (titular de LinkedIn, trayectoria, cursos de Spec Driven Development y Claude Code). La sección de IA pasó justo debajo, como parte del perfil. Barra: Proyectos · Sobre mí · IA · Cómo trabajo · Trayectoria · Contacto.
 - **Orden y cielo de fondo (2026-12-08):** «Quién soy» va antes de Proyectos; IA queda después de Proyectos. Las estrellas por sección se reemplazaron por `components/Sky.tsx`: un cielo fijo detrás de toda la página con tres capas de estrellas en paralaje al bajar, nebulosas violeta/azul que se desplazan con el avance del scroll y estrellas fugaces. Quieto con movimiento reducido.
+
+## 16. Concepto «De las estrellas a la montaña» (rama `concepto-montana`, 2026-12-08)
+
+- `main` guarda la versión anterior (cielo nocturno). Esta rama prueba el nuevo concepto.
+- **Descenso:** `components/Sky.tsx` controla el cielo con el avance del scroll: noche con estrellas en paralaje → hora azul → amanecer. Las estrellas y nebulosas se apagan, sale el sol y al final suben cuatro capas de montañas (crestas generadas con ruido, paralaje entre capas, bruma). Subir deshace el descenso.
+- **Trayectoria:** `components/RoadTimeline.tsx`, una carretera en curvas de 2016 («Salida») a «Hoy». Al bajar se dibuja la línea de avance, un punto luminoso la recorre y cada parada se enciende al pasar. Sin JS es una lista normal; con movimiento reducido aparece completa.
+- El contacto deja espacio abajo para que la escena final de montaña y amanecer se vea completa.

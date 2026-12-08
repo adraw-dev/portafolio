@@ -58,6 +58,8 @@ export type Project = {
   image: string;
   imageAlt: string;
   link?: string;
+  /** Repositorio público del proyecto. */
+  repo?: string;
 };
 
 export type Home = {
@@ -68,7 +70,7 @@ export type Home = {
   ai: { title: string; intro: string; role: string; tools: string[]; items: { k: string; h: string; t: string }[] };
   projects: { title: string; intro: string; open: string; items: Project[] };
   work: { title: string; intro: string; steps: { n: string; h: string; t: string }[] };
-  path: { title: string; items: { time: string; org: string; role: string }[] };
+  path: { title: string; start: string; end: string; items: { time: string; org: string; role: string }[] };
   stack: { title: string; groups: { h: string; t: string }[] };
   contact: { title: string; text: string; copy: string; copied: string };
   footer: string;
@@ -126,32 +128,32 @@ export const home: Record<Lang, Home> = {
       open: "Leer el caso",
       items: [
         {
-          id: "nido", name: "Nido", platform: "App Android · 2026",
+          id: "nido", repo: "https://github.com/adraw-dev/nido", name: "Nido", platform: "App Android · 2026",
           line: "La casa de los dos, en una sola línea.",
           body: "Una pareja organiza tareas, hábitos, finanzas y vehículos en tiempo real. Lee capturas bancarias con IA para no registrar gastos a mano.",
           stack: ["Expo", "React Native", "Supabase", "Claude Haiku"], hue: 268, href: "casos/nido/", image: "/proyectos/nido.webp", imageAlt: IMG.nido,
         },
         {
-          id: "shaddai", name: "Shaddai Colombia", platform: "Sitio web · cliente",
+          id: "shaddai", repo: "https://github.com/adraw-dev/shaddai-web", name: "Shaddai Colombia", platform: "Sitio web · cliente",
           line: "Un catálogo que convierte en cotizaciones.",
           body: "Sitio 100 % estático para un distribuidor de insumos de café en Medellín: 78 productos desde Strapi y cotización directa por WhatsApp.",
           stack: ["Next.js", "Tailwind", "Strapi 5"], hue: 30, image: "/proyectos/shaddai.webp", imageAlt: IMG.shaddai,
         },
         {
-          id: "sunny", name: "SunnyCast", platform: "App de escritorio · Windows",
+          id: "sunny", repo: "https://github.com/adraw-dev/SunnyCast", name: "SunnyCast", platform: "App de escritorio · Windows",
           line: "Un gato que escribe contigo.",
           body: "Una mascota que pulsa la misma tecla que el usuario y aparece en OBS con fondo transparente. Electron con procesos aislados y modo privacidad.",
           stack: ["Electron", "Three.js", "uiohook-napi"], hue: 210, image: "/proyectos/sunnycast.webp", imageAlt: IMG.sunnycast,
           note: "Los estilos 2D y 3D usan el motor KuroCat (MIT).",
         },
         {
-          id: "prebel", name: "PrebelIA", platform: "Asistente con IA · hackathon",
+          id: "prebel", repo: "https://github.com/adraw-dev/prebelia-plus", name: "PrebelIA", platform: "Asistente con IA · hackathon",
           line: "Gestión Humana por WhatsApp y web.",
           body: "Asistente que responde 110 preguntas oficiales en 14 temas. Hecho en equipo para el hackathon Estud-IA; mi parte fue el frontend y el sitio.",
           stack: ["Cloudflare Pages", "Supabase", "n8n", "Qdrant"], hue: 160, image: "/proyectos/prebelia.webp", imageAlt: IMG.prebelia, link: "https://prebelia.pages.dev/",
         },
         {
-          id: "menelik", name: "Menelik Puerta", platform: "Sitio web · portafolio de fotografía",
+          id: "menelik", repo: "https://github.com/adraw-dev/menelik-porfolio", name: "Menelik Puerta", platform: "Sitio web · portafolio de fotografía",
           line: "Del celeste a la noche, contado con el scroll.",
           body: "Portafolio bilingüe de una fotógrafa y realizadora audiovisual: el color del fondo cambia a medida que avanzas por las fotos, en cinco colecciones con su propia puesta en escena.",
           stack: ["Astro", "GSAP", "sharp"], hue: 205, image: "/proyectos/menelik.webp", imageAlt: IMG.menelik,
@@ -169,6 +171,8 @@ export const home: Record<Lang, Home> = {
     },
     path: {
       title: "Trayectoria",
+      start: "Salida · 2016",
+      end: "Hoy",
       items: [
         { time: "2022 — hoy", org: "Sistecrédito", role: "AI-First Development Solutions Engineer" },
         { time: "2020 — 2022", org: "Quality Code", role: "Frontend Developer · cliente: Luegopago.com" },
@@ -239,32 +243,32 @@ export const home: Record<Lang, Home> = {
       open: "Read the case",
       items: [
         {
-          id: "nido", name: "Nido", platform: "Android app · 2026",
+          id: "nido", repo: "https://github.com/adraw-dev/nido", name: "Nido", platform: "Android app · 2026",
           line: "The home of two, in a single line.",
           body: "A couple organizes chores, habits, finances and vehicles in real time. It reads bank screenshots with AI so expenses don't have to be typed.",
           stack: ["Expo", "React Native", "Supabase", "Claude Haiku"], hue: 268, href: "casos/nido/", image: "/proyectos/nido.webp", imageAlt: IMG.nido,
         },
         {
-          id: "shaddai", name: "Shaddai Colombia", platform: "Website · client",
+          id: "shaddai", repo: "https://github.com/adraw-dev/shaddai-web", name: "Shaddai Colombia", platform: "Website · client",
           line: "A catalog that turns into quotes.",
           body: "A fully static site for a coffee supplies distributor in Medellín: 78 products from Strapi and direct quotes over WhatsApp.",
           stack: ["Next.js", "Tailwind", "Strapi 5"], hue: 30, image: "/proyectos/shaddai.webp", imageAlt: IMG.shaddai,
         },
         {
-          id: "sunny", name: "SunnyCast", platform: "Desktop app · Windows",
+          id: "sunny", repo: "https://github.com/adraw-dev/SunnyCast", name: "SunnyCast", platform: "Desktop app · Windows",
           line: "A cat that types with you.",
           body: "A pet that presses the same key as the user and appears in OBS on a transparent background. Electron with isolated processes and a privacy mode.",
           stack: ["Electron", "Three.js", "uiohook-napi"], hue: 210, image: "/proyectos/sunnycast.webp", imageAlt: IMG.sunnycast,
           note: "The 2D and 3D styles use the KuroCat engine (MIT).",
         },
         {
-          id: "prebel", name: "PrebelIA", platform: "AI assistant · hackathon",
+          id: "prebel", repo: "https://github.com/adraw-dev/prebelia-plus", name: "PrebelIA", platform: "AI assistant · hackathon",
           line: "HR support over WhatsApp and web.",
           body: "An assistant that answers 110 official questions across 14 topics. Built as a team for the Estud-IA hackathon; my part was the frontend and the site.",
           stack: ["Cloudflare Pages", "Supabase", "n8n", "Qdrant"], hue: 160, image: "/proyectos/prebelia.webp", imageAlt: IMG.prebelia, link: "https://prebelia.pages.dev/",
         },
         {
-          id: "menelik", name: "Menelik Puerta", platform: "Website · photography portfolio",
+          id: "menelik", repo: "https://github.com/adraw-dev/menelik-porfolio", name: "Menelik Puerta", platform: "Website · photography portfolio",
           line: "From sky blue to night, told through scroll.",
           body: "A bilingual portfolio for a photographer and filmmaker: the background color shifts as you move through the photos, across five collections with their own staging.",
           stack: ["Astro", "GSAP", "sharp"], hue: 205, image: "/proyectos/menelik.webp", imageAlt: IMG.menelik,
@@ -282,6 +286,8 @@ export const home: Record<Lang, Home> = {
     },
     path: {
       title: "Experience",
+      start: "Start · 2016",
+      end: "Today",
       items: [
         { time: "2022 — now", org: "Sistecrédito", role: "AI-First Development Solutions Engineer" },
         { time: "2020 — 2022", org: "Quality Code", role: "Frontend Developer · client: Luegopago.com" },
