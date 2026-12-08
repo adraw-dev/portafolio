@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nido — caso de estudio (mock, dirección D)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Hanken+Grotesk:wght@400;500;600&family=Martian+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--void-950:#0B0716;--void-900:#120D24;--void-800:#1B1436;--void-600:#3A2D6B;--lilac-100:#EDE9FB;--lilac-300:#A79FC9;--violet-400:#B79CFF;--violet-600:#7C5CE0;--rose-300:#F2A8E0;
+--bg:var(--void-950);--ink:var(--lilac-100);--muted:var(--lilac-300);--line:rgba(183,156,255,.22);--accent:var(--violet-400);--accent-on:var(--void-950);--focus:var(--rose-300);
+--sans:'Hanken Grotesk',system-ui,sans-serif;--display:'Unbounded','Hanken Grotesk',system-ui,sans-serif;--mono:'Martian Mono',ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-font-smoothing:antialiased;color-scheme:dark;scrollbar-color:var(--void-600) var(--bg)}
+::selection{background:var(--violet-600);color:#fff}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:hidden}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:2;max-width:1000px;margin:auto;padding:0 28px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+nav a{color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;transition:color .2s}
+nav a:hover{color:var(--ink)}
+.brand{font:700 18px var(--display);color:var(--ink)}
+header.cs{padding:56px 0 40px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+@media(max-width:760px){header.cs{grid-template-columns:1fr}.orb-h{display:none}}
+h1{font:700 clamp(2.6rem,7.4vw,5.4rem)/1 var(--display);letter-spacing:-.035em;overflow:hidden;padding-bottom:.08em}
+h1 span{display:inline-block;animation:up 1.1s var(--ease) both}
+@keyframes up{from{translate:0 105%}}
+.tag{font:500 clamp(1.2rem,2.4vw,1.7rem)/1.3 var(--display);color:var(--muted);margin-top:12px;max-width:26ch;text-wrap:balance;animation:fade 1s .3s var(--ease) both}
+@keyframes fade{from{opacity:0;translate:0 12px;filter:blur(5px)}}
+.orb-h{width:170px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#F8C8EE,#8B5CF6 62%,#0B0716 130%);box-shadow:10px 18px 30px -10px rgba(0,0,0,.8);animation:float 7s ease-in-out infinite,pop 1.2s var(--ease) both}
+@keyframes float{50%{translate:0 -12px}}@keyframes pop{from{opacity:0;scale:.5}}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 28px;padding:24px 0;border-block:1px solid var(--line);margin-bottom:10px}
+.meta dt{font:400 12px var(--mono);color:var(--accent);margin-bottom:2px}.meta dd{color:var(--ink)}
+section{padding:72px 0 8px}
+h2{font:700 clamp(1.5rem,3.2vw,2.3rem)/1.12 var(--display);letter-spacing:-.03em;margin-bottom:22px;text-wrap:balance}
+p{color:var(--muted);max-width:62ch;text-wrap:pretty}p+p{margin-top:14px}
+code{font:400 .86em var(--mono);color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th{font:400 12px var(--mono);color:var(--accent);text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
+td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}td:first-child{color:var(--ink)}
+@media(max-width:620px){th:nth-child(2),td:nth-child(2){display:none}}
+.diag{width:100%;margin-top:10px;overflow:visible}
+.diag text{font:400 13px var(--mono);fill:var(--ink)}.diag .sub{fill:var(--muted);font-size:13px}
+.diag rect{fill:var(--void-900);stroke:var(--line);rx:10}.diag .hl{stroke:var(--accent)}
+.diag path{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 6;opacity:.8}
+@media(prefers-reduced-motion:no-preference){.diag path{animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-22}}}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:14px}
+.shot{aspect-ratio:9/19;border-radius:22px;border:1px dashed var(--accent);background:rgba(18,13,36,.7);display:grid;place-items:center;text-align:center;padding:14px;font:400 12px var(--mono);color:var(--muted);box-shadow:10px 16px 26px -12px rgba(0,0,0,.7);transition:translate .4s var(--ease)}
+.shot:hover{translate:0 -6px}
+.pend{display:inline-block;font:400 12px var(--mono);color:var(--focus);border:1px dashed var(--focus);border-radius:4px;padding:2px 8px;margin-top:8px}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.btn{font:600 16px var(--sans);min-height:48px;padding:0 22px;border-radius:12px;display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--line);color:var(--ink);transition:border-color .2s,scale .15s,translate .2s var(--ease)}
+.btn:hover{border-color:var(--accent);translate:0 -2px}.btn:active{scale:.96}
+.btn.p{background:var(--accent);color:var(--accent-on);border-color:var(--accent);box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
+footer{padding:80px 0 90px}
+.js .rv{opacity:0;translate:0 22px;filter:blur(6px);transition:opacity .9s var(--ease),translate .9s var(--ease),filter .9s var(--ease)}
+.js .rv.in{opacity:1;translate:0;filter:blur(0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.js .rv{opacity:1;translate:0;filter:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="wrap">
+<nav><a class="brand" href="#">AV</a><a href="#">← Todos los proyectos</a></nav>
+<main>
+<header class="cs">
+  <div>
+    <h1><span>Nido</span></h1>
+    <p class="tag">La casa de los dos, en una sola línea.</p>
+  </div>
+  <div class="orb-h" aria-hidden="true"></div>
+</header>
+<dl class="meta rv">
+  <div><dt>Qué es</dt><dd>App Android para organizar la casa en pareja</dd></div>
+  <div><dt>Rol</dt><dd>Diseño y desarrollo, proyecto propio</dd></div>
+  <div><dt>Periodo</dt><dd>Nov – dic 2026</dd></div>
+  <div><dt>Estado</dt><dd>Uso privado</dd></div>
+  <div><dt>Stack</dt><dd>Expo 58, React Native, Supabase, TanStack Query, Claude Haiku</dd></div>
+</dl>
+
+<section><h2 class="rv">El problema</h2>
+<p class="rv">Una pareja coordina la casa con mensajes sueltos: quién hace qué, cuánto se gastó, cuándo toca el seguro del carro. Todo vive en el chat y se pierde.</p>
+<p class="rv">Nido junta tareas, hábitos, finanzas y vehículos en tiempo real. La pantalla <em>Hoy</em> tiene forma de mapa de metro: cada persona es una línea de color y lo pendiente son las estaciones.</p></section>
+
+<section><h2 class="rv">Decisiones</h2>
+<table class="rv"><thead><tr><th>Decisión</th><th>Por qué</th></tr></thead><tbody>
+<tr><td>Carpeta por dominio, <code>src/features/&lt;dominio&gt;</code>, con la misma forma en cada módulo</td><td>Sumar módulos sin reinventar la estructura</td></tr>
+<tr><td>Supabase con RLS y Realtime</td><td>Datos compartidos y seguros entre los dos</td></tr>
+<tr><td>TanStack Query con caché persistida; "no es offline-first"</td><td>Ser honesto sobre el alcance</td></tr>
+<tr><td>La base guarda solo hechos; rachas y saldos se calculan en el cliente</td><td>Una sola fuente de verdad</td></tr>
+<tr><td>Montos <code>numeric(14,2)</code> en COP, zona <code>America/Bogota</code>, recurrencias RRULE</td><td>Corrección en dinero y fechas</td></tr>
+<tr><td>Barra inferior en celular, riel lateral desde 600 dp</td><td>Layout adaptable sin duplicar pantallas</td></tr>
+</tbody></table></section>
+
+<section><h2 class="rv">Arquitectura</h2>
+<p class="rv">Dos caminos: el de los datos de la casa y el de la lectura de capturas con IA.</p>
+<svg class="diag rv" viewBox="0 0 900 250" role="img" aria-label="Diagrama: la app Expo usa TanStack Query con caché persistida y habla con Supabase (Postgres con RLS, Realtime). La captura bancaria va a una Edge Function que llama a Claude Haiku, valida con Zod y parse.ts.">
+  <rect x="10" y="20" width="170" height="70"/><text x="30" y="52">App Expo</text><text class="sub" x="30" y="72">React Native · Router</text>
+  <rect x="250" y="20" width="190" height="70"/><text x="270" y="52">TanStack Query</text><text class="sub" x="270" y="72">caché persistida</text>
+  <rect class="hl" x="520" y="20" width="220" height="70"/><text x="540" y="52">Supabase</text><text class="sub" x="540" y="72">Postgres · RLS · Realtime</text>
+  <path d="M180 55H250"/><path d="M440 55H520"/>
+  <rect x="10" y="150" width="170" height="70"/><text x="30" y="182">Captura bancaria</text><text class="sub" x="30" y="202">no se guarda</text>
+  <rect class="hl" x="250" y="150" width="190" height="70"/><text x="270" y="182">Edge Function</text><text class="sub" x="270" y="202">leer-captura</text>
+  <rect x="520" y="150" width="130" height="70"/><text x="540" y="182">Claude Haiku</text><text class="sub" x="540" y="202">solo transcribe</text>
+  <rect x="690" y="150" width="200" height="70"/><text x="710" y="182">Zod + parse.ts</text><text class="sub" x="710" y="202">la lógica vive aquí</text>
+  <path d="M180 185H250"/><path d="M440 185H520"/><path d="M650 185H690"/><path d="M95 150V90"/>
+</svg></section>
+
+<section><h2 class="rv">IA donde aporta</h2>
+<p class="rv">Registrar un gasto a mano es lo que la gente deja de hacer. La Edge Function <code>leer-captura</code> recibe la captura de un banco y Claude Haiku la transcribe con salida estructurada.</p>
+<p class="rv">El modelo solo transcribe; la lógica vive en <code>parse.ts</code> y todo se valida con Zod. La imagen no se guarda y el costo por captura está documentado. Se usó el modelo más barato que alcanza.</p></section>
+
+<section><h2 class="rv">Diseño</h2>
+<p class="rv">Identidad propia sobre Material 3. Comparé tres direcciones visuales con mocks antes de escribir pantallas: <em>metro</em>, <em>baldosa</em> y <em>canon</em>. Ganó el metro. Las animaciones usan Reanimated y respetan "quitar animaciones" del sistema.</p></section>
+
+<section><h2 class="rv">Lo construido</h2>
+<div class="shots rv">
+  <div class="shot" data-token="slot.captura">captura<br>pantalla Hoy<br>(la aporta Alejandro)</div>
+  <div class="shot">captura<br>Finanzas</div>
+  <div class="shot">captura<br>leer-captura</div>
+  <div class="shot">captura<br>tablet con riel</div>
+</div></section>
+
+<section><h2 class="rv">Resultado</h2>
+<p class="rv">Producto personal en uso privado, sin métricas de adopción. Lo que sí queda es un producto completo de punta a punta: modelo de datos, API, UI, IA y documentación, hecho en poco más de un mes con 17 commits.</p></section>
+
+<section><h2 class="rv">Qué haría distinto</h2>
+<p class="rv">Aquí va tu reflexión real: qué cambiarías si lo empezaras hoy.<br><span class="pend">pendiente: lo escribe Alejandro</span></p></section>
+
+<footer class="rv"><h2>Más</h2><div class="links"><a class="btn p" href="https://github.com/adraw-dev">Código en GitHub</a><a class="btn" href="#">Siguiente: Shaddai</a></div></footer>
+</main>
+</div>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const c=document.getElementById('bg'),x=c.getContext('2d');let S=[],mx=0,my=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;S=Array.from({length:Math.round(innerWidth*innerHeight/9000)},(_,i)=>({x:Math.random(),y:Math.random(),z:[.15,.4,1][i%3],r:.5+Math.random()*1.2,t:Math.random()*6.28}))}
+function draw(t){const W=c.width,H=c.height,d=W/innerWidth;x.globalCompositeOperation='source-over';x.fillStyle='#0B0716';x.fillRect(0,0,W,H);
+ x.globalCompositeOperation='screen';
+ for(let i=0;i<6;i++){const cx=((i+.5)/6+Math.sin(t*.0006+i*1.7)*.04+mx*.01)*W,w=.2*W;const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'hsla(270,70%,50%,0)');g.addColorStop(.6,'hsla(272,70%,45%,.05)');g.addColorStop(1,'hsla(275,75%,58%,.17)');x.fillStyle=g;x.fillRect(cx-w/2,0,w,H);
+ const m=x.createLinearGradient(cx-w/2,0,cx+w/2,0);m.addColorStop(0,'#0B0716');m.addColorStop(.5,'rgba(11,7,22,0)');m.addColorStop(1,'#0B0716');x.globalCompositeOperation='source-over';x.fillStyle=m;x.fillRect(cx-w/2,0,w,H);x.globalCompositeOperation='screen'}
+ const r=x.createRadialGradient(W*.88,H*1.02,0,W*.88,H*1.02,W*.5);r.addColorStop(0,'rgba(150,110,255,.32)');r.addColorStop(1,'rgba(11,7,22,0)');x.fillStyle=r;x.fillRect(0,0,W,H);
+ for(const s of S){const px=((s.x*W+mx*40*s.z*d)%W+W)%W,py=((s.y*H-scrollY*.2*s.z*d)%H+H)%H;x.fillStyle=`rgba(237,233,251,${((.3+.3*Math.sin(t*.0008+s.t))*(.4+s.z*.6)).toFixed(3)})`;x.beginPath();x.arc(px,py,s.r*s.z*d+.4,0,6.283);x.fill()}}
+function loop(t){draw(t);if(!reduce&&!document.hidden)requestAnimationFrame(loop)}
+addEventListener('resize',()=>{size();draw(performance.now())});
+if(!reduce)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1},{passive:true});
+size();requestAnimationFrame(loop);
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

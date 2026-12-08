@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "diseno/caso-nido.html"
+        ],
+        "createdAt": "2026-12-08T14:44:36.707Z",
+        "reason": "user confirmed: morado/galaxia es su color favorito y lo pidió explícitamente para el portafolio"
+      }
+    ]
+  }
+}

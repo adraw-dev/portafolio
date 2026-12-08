@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portafolio — 3 direcciones visuales (Etapa 3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@400&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400&family=Schibsted+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ui:#1a1a1a}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 system-ui,sans-serif;background:#e9e7e2;color:var(--ui);padding:32px 20px 64px}
+h1{font-size:22px;margin-bottom:4px}
+.lead{max-width:70ch;margin-bottom:28px;color:#555}
+.grid{display:grid;gap:28px;max-width:1100px;margin:auto}
+.dir{border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.12)}
+.dir>header{padding:10px 16px;background:#fff;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.dir>header b{font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:760px){.pair{grid-template-columns:1fr}}
+.mock{background:var(--bg);color:var(--ink);padding:28px 26px;font-family:var(--sans);position:relative;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+.mono{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.02em}
+.tag{font-family:var(--mono);font-size:11px;border:1px dashed var(--accent);color:var(--accent);padding:1px 6px;border-radius:3px;display:inline-block}
+.mock h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:14px 0 12px;font-weight:700;letter-spacing:-.02em;max-width:18ch}
+.mock p{max-width:44ch;color:var(--muted);margin-bottom:18px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.btn{font:600 14px var(--sans);padding:9px 16px;border-radius:var(--r);border:1px solid var(--ink);color:var(--ink);background:transparent}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.card{margin-top:18px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--bg)}
+.card .t{font-weight:700}
+.sw{display:flex;gap:6px;margin-top:14px}
+.sw i{width:26px;height:26px;border-radius:6px;border:1px solid var(--line)}
+.A{--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--r:4px}
+.A.l{--bg:#F6F2EA;--ink:#1F1B16;--accent:#B4400A;--on:#fff;--muted:#6B6256;--line:#d9d1c2;--grid:rgba(31,27,22,.05)}
+.A.d{--bg:#17140F;--ink:#F2EDE3;--accent:#F08A55;--on:#17140F;--muted:#A39A8C;--line:#383227;--grid:rgba(242,237,227,.05)}
+.B{--sans:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:2px}
+.B.l{--bg:#FAFAF7;--ink:#14211B;--accent:#0F766E;--on:#fff;--muted:#5B6862;--line:#d5dcd7;--grid:rgba(20,33,27,.05)}
+.B.d{--bg:#0E1714;--ink:#E8F0EC;--accent:#4FD1BE;--on:#0E1714;--muted:#8FA39B;--line:#23332d;--grid:rgba(232,240,236,.05)}
+.C{--sans:'Schibsted Grotesk',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--r:10px}
+.C.l{--bg:#F3F1EC;--ink:#1B1B2F;--accent:#2F4FD8;--on:#fff;--muted:#5E5E73;--line:#d8d6cf;--grid:transparent}
+.C.d{--bg:#12121F;--ink:#EDEDF7;--accent:#8DA2FF;--on:#12121F;--muted:#9A9AB4;--line:#2a2a40;--grid:transparent}
+.metro{position:absolute;right:22px;top:24px;bottom:24px;width:46px;display:none}
+.C .metro{display:block}
+.metro::before,.metro::after{content:"";position:absolute;top:0;bottom:0;width:6px;border-radius:3px}
+.metro::before{left:8px;background:var(--accent)}
+.metro::after{left:28px;background:#E0793B}
+.note{max-width:1100px;margin:28px auto 0;font-size:14px;color:#444}
+</style>
+</head>
+<body>
+<h1>Tres direcciones visuales</h1>
+<p class="lead">Mock de la sección Hero en claro y oscuro, con una etiqueta de “modo inspección”. Tipografías y paletas siguen la sección 7 del plan. Todo el contenido es el borrador de la Etapa 2; sin métricas inventadas.</p>
+<div class="grid">
+
+<section class="dir"><header><span><b>A · Plano técnico cálido</b> — Geist + Geist Mono, acento terracota, retícula visible</span><span>Contraste acento: 5,1 claro · 7,4 oscuro</span></header>
+<div class="pair">
+ <div class="mock A l"><span class="tag">Hero · text.display</span><h2>Senior Frontend Engineer</h2><p>Design systems, arquitectura y flujos con IA para equipos que necesitan escalar sin perder calidad.</p><div class="cta"><span class="btn p">Ver casos</span><span class="btn">Descargar CV</span></div><div class="chips"><span class="chip">Design Systems</span><span class="chip">Arquitectura</span><span class="chip">IA aplicada</span></div><div class="card"><span class="mono">Caso 01 · color.accent</span><div class="t">Nido — app mobile + IA</div></div><div class="sw"><i style="background:#F6F2EA"></i><i style="background:#1F1B16"></i><i style="background:#B4400A"></i></div></div>
+ <div class="mock A d"><span class="tag">Hero · text.display</span><h2>Senior Frontend Engineer</h2><p>Design systems, arquitectura y flujos con IA para equipos que necesitan escalar sin perder calidad.</p><div class="cta"><span class="btn p">Ver casos</span><span class="btn">Descargar CV</span></div><div class="chips"><span class="chip">Design Systems</span><span class="chip">Arquitectura</span><span class="chip">IA aplicada</span></div><div class="card"><span class="mono">Caso 01 · color.accent</span><div class="t">Nido — app mobile + IA</div></div><div class="sw"><i style="background:#17140F"></i><i style="background:#F2EDE3"></i><i style="background:#F08A55"></i></div></div>
+</div></section>
+
+<section class="dir"><header><span><b>B · Cuaderno de tokens</b> — Space Grotesk + JetBrains Mono, acento verde petróleo, esquinas casi rectas</span><span>Contraste acento: 5,2 claro · 9,7 oscuro</span></header>
+<div class="pair">
+ <div class="mock B l"><span class="tag">Hero · text.display</span><h2>Senior Frontend Engineer</h2><p>Design systems, arquitectura y flujos con IA para equipos que necesitan escalar sin perder calidad.</p><div class="cta"><span class="btn p">Ver casos</span><span class="btn">Descargar CV</span></div><div class="chips"><span class="chip">Design Systems</span><span class="chip">Arquitectura</span><span class="chip">IA aplicada</span></div><div class="card"><span class="mono">Caso 01 · color.accent</span><div class="t">Nido — app mobile + IA</div></div><div class="sw"><i style="background:#FAFAF7"></i><i style="background:#14211B"></i><i style="background:#0F766E"></i></div></div>
+ <div class="mock B d"><span class="tag">Hero · text.display</span><h2>Senior Frontend Engineer</h2><p>Design systems, arquitectura y flujos con IA para equipos que necesitan escalar sin perder calidad.</p><div class="cta"><span class="btn p">Ver casos</span><span class="btn">Descargar CV</span></div><div class="chips"><span class="chip">Design Systems</span><span class="chip">Arquitectura</span><span class="chip">IA aplicada</span></div><div class="card"><span class="mono">Caso 01 · color.accent</span><div class="t">Nido — app mobile + IA</div></div><div class="sw"><i style="background:#0E1714"></i><i style="background:#E8F0EC"></i><i style="background:#4FD1BE"></i></div></div>
+</div></section>
+
+<section class="dir"><header><span><b>C · Línea de metro</b> — Schibsted Grotesk (la de Nido) + Geist Mono, acento azul, líneas de color</span><span>Contraste acento: 5,8 claro · 7,7 oscuro</span></header>
+<div class="pair">
+ <div class="mock C l"><div class="metro"></div><span class="tag">Hero · text.display</span><h2>Senior Frontend Engineer</h2><p>Design systems, arquitectura y flujos con IA para equipos que necesitan escalar sin perder calidad.</p><div class="cta"><span class="btn p">Ver casos</span><span class="btn">Descargar CV</span></div><div class="chips"><span class="chip">Design Systems</span><span class="chip">Arquitectura</span><span class="chip">IA aplicada</span></div><div class="card"><span class="mono">Caso 01 · color.accent</span><div class="t">Nido — app mobile + IA</div></div><div class="sw"><i style="background:#F3F1EC"></i><i style="background:#1B1B2F"></i><i style="background:#2F4FD8"></i></div></div>
+ <div class="mock C d"><div class="metro"></div><span class="tag">Hero · text.display</span><h2>Senior Frontend Engineer</h2><p>Design systems, arquitectura y flujos con IA para equipos que necesitan escalar sin perder calidad.</p><div class="cta"><span class="btn p">Ver casos</span><span class="btn">Descargar CV</span></div><div class="chips"><span class="chip">Design Systems</span><span class="chip">Arquitectura</span><span class="chip">IA aplicada</span></div><div class="card"><span class="mono">Caso 01 · color.accent</span><div class="t">Nido — app mobile + IA</div></div><div class="sw"><i style="background:#12121F"></i><i style="background:#EDEDF7"></i><i style="background:#8DA2FF"></i></div></div>
+</div></section>
+</div>
+<p class="note">Los contrastes se calcularon con la fórmula WCAG 2.x: texto, texto secundario y acento superan 4,5 en las seis combinaciones. Las fuentes se cargan de Google Fonts solo para este mock; en el sitio final se autoalojarán.</p>
+</body>
+</html>

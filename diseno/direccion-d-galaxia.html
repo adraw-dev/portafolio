@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dirección D · Galaxia — mock de Hero 2.5D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Schibsted+Grotesk:wght@400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* primitivos */
+  --void-950:#0B0716; --void-900:#120D24; --void-800:#1B1436; --void-600:#3A2D6B;
+  --lilac-100:#EDE9FB; --lilac-300:#A79FC9; --violet-400:#B79CFF; --violet-600:#7C5CE0; --rose-300:#F2A8E0;
+  /* semánticos */
+  --bg:var(--void-950); --surface:var(--void-900); --ink:var(--lilac-100); --muted:var(--lilac-300);
+  --line:rgba(183,156,255,.22); --accent:var(--violet-400); --accent-on:var(--void-950); --focus:var(--rose-300);
+  --sans:'Schibsted Grotesk',system-ui,sans-serif; --display:'Bricolage Grotesque','Schibsted Grotesk',system-ui,sans-serif; --mono:'DM Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-font-smoothing:antialiased;color-scheme:dark;scrollbar-color:var(--void-600) var(--bg)}
+::selection{background:var(--violet-600);color:#fff}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:var(--void-600);border-radius:5px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);min-height:100vh;overflow-x:hidden}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#nebula{z-index:0}#stars{z-index:1}
+.wrap{position:relative;z-index:2;max-width:1200px;margin:auto;padding:0 28px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.brand{font:700 18px var(--display);letter-spacing:-.02em}
+nav ul{display:flex;gap:6px;list-style:none;padding:0}
+nav a,.toggle{color:var(--muted);text-decoration:none;font-size:15px;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;transition:color .2s,background-color .2s}
+nav a:hover{color:var(--ink);background:rgba(183,156,255,.1)}
+.toggle{background:transparent;border:1px solid var(--line);font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.toggle[aria-pressed=true]{background:var(--accent);color:var(--accent-on);border-color:var(--accent)}
+.toggle{transition:background-color .2s,color .2s,scale .15s}
+.toggle:active,.btn:active{scale:.96}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;min-height:calc(100vh - 150px);padding:24px 0 56px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}}
+h1{font:700 clamp(2.6rem,6.2vw,5rem)/1.02 var(--display);letter-spacing:-.035em;text-wrap:balance;max-width:13ch}
+.lede{margin:22px 0 28px;color:var(--muted);max-width:46ch;text-wrap:pretty;font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:600 16px var(--sans);min-height:48px;padding:0 22px;border-radius:12px;display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--line);color:var(--ink);transition:background-color .2s,border-color .2s,scale .15s,translate .2s var(--ease)}
+.btn:hover{border-color:var(--accent);translate:0 -2px}
+.btn.p{background:var(--accent);color:var(--accent-on);border-color:var(--accent);box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
+.skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px;list-style:none;padding:0}
+.skills li{font:400 13px var(--mono);color:var(--muted);padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+
+/* escena 2.5D */
+.scene{perspective:1400px;height:480px;display:grid;place-items:center;position:relative}
+.stack{position:relative;width:300px;height:300px;transform-style:preserve-3d;
+  transform:rotateX(calc(58deg + var(--py,0)*-6deg)) rotateZ(calc(-34deg + var(--px,0)*10deg));transition:transform .5s var(--ease)}
+.plane{position:absolute;inset:0;border-radius:18px;background:linear-gradient(145deg,rgba(27,20,54,.94),rgba(18,13,36,.94));
+  border:1px solid var(--line);box-shadow:18px 26px 40px -14px rgba(0,0,0,.65);
+  padding:18px;display:grid;gap:10px;align-content:start;transition:transform .55s var(--ease),border-color .3s;transform:translateZ(calc(var(--z)*1px))}
+.plane[data-on=true]{border-color:var(--accent);transform:translateZ(calc(var(--z)*1px + 38px))}
+.plane .lbl{font:400 12px var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:none}
+.plane[data-on=true] .lbl{color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tiles i{aspect-ratio:1;border-radius:7px;background:var(--c)}
+.comp{display:grid;gap:9px}.comp b{display:block;height:28px;border-radius:8px;border:1px solid var(--line);background:rgba(183,156,255,.08)}
+.comp b:first-child{background:var(--accent);border-color:var(--accent);width:55%}
+.page{display:grid;gap:8px}.page u{display:block;height:9px;border-radius:5px;background:rgba(237,233,251,.22)}
+.page u:nth-child(1){width:70%;height:16px;background:rgba(237,233,251,.5)}.page u:nth-child(3){width:85%}.page u:nth-child(5){width:50%}
+.layers{position:absolute;right:0;bottom:0;display:grid;gap:6px;z-index:3}
+@media(max-width:900px){.layers{position:static;grid-auto-flow:column;justify-content:center;margin-top:8px}.scene{height:420px}}
+.layers button{font:400 13px var(--mono);min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:rgba(18,13,36,.7);color:var(--muted);cursor:pointer;text-align:left;transition:color .2s,border-color .2s,background-color .2s,scale .15s}
+.layers button:hover,.layers button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+.layers button:active{scale:.96}
+
+/* caso destacado */
+.case{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:26px 0;border-top:1px solid var(--line);margin-bottom:40px}
+.case h2{font:700 clamp(1.6rem,3vw,2.2rem)/1.1 var(--display);letter-spacing:-.025em}
+.case p{color:var(--muted);margin-top:6px;max-width:58ch}
+@media(max-width:700px){.case{grid-template-columns:1fr}}
+
+/* modo inspección: etiquetas de tokens */
+[data-token]{position:relative}
+.inspect [data-token]::after{content:attr(data-token);position:absolute;left:0;top:-1.5em;font:400 11px var(--mono);color:var(--focus);background:var(--bg);border:1px dashed var(--focus);padding:1px 6px;border-radius:3px;white-space:nowrap;z-index:5;pointer-events:none}
+.inspect [data-token]{outline:1px dashed rgba(242,168,224,.55);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
+.rise{animation:rise .9s var(--ease) both}.rise:nth-child(2){animation-delay:.08s}.rise:nth-child(3){animation-delay:.16s}.rise:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;translate:0 16px;filter:blur(6px)}to{opacity:1;translate:0;filter:blur(0)}}
+</style>
+</head>
+<body>
+<canvas id="nebula" class="fx" aria-hidden="true"></canvas>
+<canvas id="stars" class="fx" aria-hidden="true"></canvas>
+<div class="wrap">
+  <nav>
+    <span class="brand" data-token="font.display · text.brand">Alejandro Vélez</span>
+    <ul><li><a href="#casos">Casos</a></li><li><a href="#trabajo">Cómo trabajo</a></li><li><a href="#trayectoria">Trayectoria</a></li><li><a href="#contacto">Contacto</a></li></ul>
+    <button class="toggle" id="insp" aria-pressed="false">Modo inspección</button>
+  </nav>
+
+  <main>
+  <section class="hero">
+    <div>
+      <h1 class="rise" data-token="text.display · 80/1.02 · -0.035em">Senior Frontend Engineer</h1>
+      <p class="lede rise" data-token="text.lede · color.muted">Design systems, arquitectura y flujos con IA para equipos que necesitan escalar sin perder calidad.</p>
+      <div class="cta rise">
+        <a class="btn p" href="#casos" data-token="button.primary · color.accent">Ver casos</a>
+        <a class="btn" href="#" data-token="button.secondary · color.line">Descargar CV</a>
+      </div>
+      <ul class="skills rise" data-token="chip · font.mono">
+        <li>Design Systems</li><li>Arquitectura</li><li>IA aplicada</li>
+      </ul>
+    </div>
+
+    <div class="scene" id="scene">
+      <div class="stack" id="stack" role="img" aria-label="Vista explosionada de un sistema en tres capas: tokens, componentes y páginas">
+        <div class="plane" id="p-tokens" style="--z:0" data-on="false" data-token="layer.tokens · z:0">
+          <span class="lbl">tokens</span>
+          <div class="tiles"><i style="--c:#0B0716"></i><i style="--c:#3A2D6B"></i><i style="--c:#7C5CE0"></i><i style="--c:#B79CFF"></i><i style="--c:#F2A8E0"></i><i style="--c:#EDE9FB"></i><i style="--c:#A79FC9"></i><i style="--c:#1B1436"></i></div>
+        </div>
+        <div class="plane" id="p-comp" style="--z:70" data-on="false" data-token="layer.components · z:70">
+          <span class="lbl">componentes</span>
+          <div class="comp"><b></b><b></b><b style="width:75%"></b></div>
+        </div>
+        <div class="plane" id="p-page" style="--z:140" data-on="false" data-token="layer.pages · z:140">
+          <span class="lbl">páginas</span>
+          <div class="page"><u></u><u></u><u></u><u></u><u></u></div>
+        </div>
+      </div>
+      <div class="layers" role="group" aria-label="Capas del sistema">
+        <button aria-pressed="false" data-t="p-page">páginas</button>
+        <button aria-pressed="false" data-t="p-comp">componentes</button>
+        <button aria-pressed="false" data-t="p-tokens">tokens</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="casos">
+    <div>
+      <h2 data-token="text.h2 · caso.protagonista">Nido, la casa de los dos en una sola línea</h2>
+      <p>App Android para que una pareja organice tareas, hábitos, finanzas y vehículos en tiempo real. Expo, React Native, Supabase y lectura de capturas bancarias con Claude Haiku.</p>
+    </div>
+    <a class="btn" href="#" data-token="button.secondary">Leer el caso</a>
+  </section>
+  </main>
+</div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const px={x:0,y:0}, cur={x:0,y:0};
+const root=document.documentElement;
+
+/* Nebulosa: pliegues verticales de luz, mezcla screen, brillo concentrado abajo a la derecha */
+const nc=document.getElementById('nebula'), nx=nc.getContext('2d');
+const folds=Array.from({length:7},(_, i)=>({x:(i+.5)/7,w:.16+.07*((i*37)%5)/5,ph:i*1.7,sp:.00012+.00002*i,hue:i%2?268:285}));
+function sizeCanvas(c){const d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;return d}
+function drawNebula(t){
+  const W=nc.width,H=nc.height;nx.globalCompositeOperation='source-over';nx.fillStyle='#0B0716';nx.fillRect(0,0,W,H);
+  nx.globalCompositeOperation='screen';
+  for(const f of folds){
+    const cx=(f.x+Math.sin(t*f.sp*6+f.ph)*.05+cur.x*.012*(1+f.x))*W, w=f.w*W;
+    const g=nx.createLinearGradient(0,0,0,H);
+    const a=.1+.05*Math.sin(t*f.sp*4+f.ph);
+    g.addColorStop(0,`hsla(${f.hue},70%,50%,0)`);g.addColorStop(.55,`hsla(${f.hue},70%,45%,${a*.6})`);g.addColorStop(1,`hsla(${f.hue},75%,58%,${a*1.6})`);
+    const h=nx.createLinearGradient(cx-w/2,0,cx+w/2,0);
+    nx.save();nx.fillStyle=g;nx.beginPath();nx.rect(cx-w/2,0,w,H);nx.clip();
+    nx.globalAlpha=1;nx.fillStyle=g;nx.fillRect(cx-w/2,0,w,H);
+    const m=nx.createLinearGradient(cx-w/2,0,cx+w/2,0);m.addColorStop(0,'rgba(11,7,22,1)');m.addColorStop(.5,'rgba(11,7,22,0)');m.addColorStop(1,'rgba(11,7,22,1)');
+    nx.globalCompositeOperation='source-over';nx.fillStyle=m;nx.fillRect(cx-w/2,0,w,H);nx.globalCompositeOperation='screen';
+    nx.restore();
+  }
+  const r=nx.createRadialGradient(W*.88,H*1.02,0,W*.88,H*1.02,W*.55);
+  r.addColorStop(0,'rgba(150,110,255,.38)');r.addColorStop(.5,'rgba(100,60,200,.14)');r.addColorStop(1,'rgba(11,7,22,0)');
+  nx.fillStyle=r;nx.fillRect(0,0,W,H);
+}
+/* Estrellas en 3 profundidades con paralaje */
+const sc=document.getElementById('stars'), sx=sc.getContext('2d');
+let stars=[];
+function seed(){stars=[];const n=Math.round(innerWidth*innerHeight/9000);
+  for(let i=0;i<n;i++){const z=[.15,.4,1][i%3];stars.push({x:Math.random(),y:Math.random(),z,r:(.5+Math.random()*1.1)*(.6+z*.7),tw:Math.random()*6.28,c:Math.random()<.18?'242,168,224':'237,233,251'})}}
+function drawStars(t){
+  const W=sc.width,H=sc.height,d=W/innerWidth;sx.clearRect(0,0,W,H);
+  for(const s of stars){
+    const x=((s.x*W+cur.x*40*s.z*d)%W+W)%W, y=((s.y*H+cur.y*30*s.z*d)%H+H)%H;
+    const a=(.35+.35*Math.sin(t*.0008+s.tw))*(.4+s.z*.6);
+    sx.fillStyle=`rgba(${s.c},${a.toFixed(3)})`;sx.beginPath();sx.arc(x,y,s.r*d,0,6.283);sx.fill();
+  }
+}
+function resize(){const d=sizeCanvas(nc);sizeCanvas(sc);seed();frame(performance.now())}
+function frame(t){
+  cur.x+=(px.x-cur.x)*.06;cur.y+=(px.y-cur.y)*.06;
+  drawNebula(t);drawStars(t);
+  if(!reduce&&!document.hidden)requestAnimationFrame(frame);
+}
+addEventListener('resize',resize);resize();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reduce)requestAnimationFrame(frame)});
+
+/* Paralaje del puntero sobre la pila 2.5D */
+const stack=document.getElementById('stack');
+if(!reduce){
+  addEventListener('pointermove',e=>{
+    px.x=e.clientX/innerWidth*2-1;px.y=e.clientY/innerHeight*2-1;
+    stack.style.setProperty('--px',px.x.toFixed(3));stack.style.setProperty('--py',px.y.toFixed(3));
+  },{passive:true});
+}
+/* Selector de capas */
+document.querySelectorAll('.layers button').forEach(b=>b.addEventListener('click',()=>{
+  const on=b.getAttribute('aria-pressed')!=='true';
+  document.querySelectorAll('.layers button').forEach(o=>o.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('.plane').forEach(p=>p.dataset.on='false');
+  if(on){b.setAttribute('aria-pressed','true');document.getElementById(b.dataset.t).dataset.on='true'}
+}));
+/* Modo inspección */
+const insp=document.getElementById('insp');
+insp.addEventListener('click',()=>{const on=insp.getAttribute('aria-pressed')!=='true';insp.setAttribute('aria-pressed',on);document.body.classList.toggle('inspect',on)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('inspect')){insp.click()}});
+</script>
+</body>
+</html>
