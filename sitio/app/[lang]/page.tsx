@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CopyEmail from "@/components/CopyEmail";
 import Icon from "@/components/Icon";
+import RoadTimeline from "@/components/RoadTimeline";
 import Gallery, { type GalleryItem } from "@/components/Gallery";
 import type { Lang } from "@/lib/content";
 import { LINKS, SHOTS, home, type Project } from "@/lib/home";
@@ -20,8 +21,15 @@ function ProjectCard({ p, lang, open, featured }: { p: Project; lang: Lang; open
         <p>{p.body}</p>
         <ul className="tags" aria-label="Stack">{p.stack.map((t) => <li key={t}>{t}</li>)}</ul>
         {p.note && <p className="note">{p.note}</p>}
-        {p.href && <Link className="go" href={`/${lang}/${p.href}`}>{open}<Icon name="arrow-right-up-linear" size={18} /></Link>}
-        {!p.href && p.link && <a className="go" href={p.link} target="_blank" rel="noopener noreferrer">{ext}<Icon name="arrow-right-up-linear" size={18} /></a>}
+        <div className="links">
+          {p.href && <Link className="go" href={`/${lang}/${p.href}`}>{open}<Icon name="arrow-right-up-linear" size={18} /></Link>}
+          {!p.href && p.link && <a className="go" href={p.link} target="_blank" rel="noopener noreferrer">{ext}<Icon name="arrow-right-up-linear" size={18} /></a>}
+          {p.repo && (
+            <a className="repo" href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={`${lang === "es" ? "Código de" : "Source code of"} ${p.name} ${lang === "es" ? "en GitHub" : "on GitHub"}`}>
+              <Icon name="github" size={18} />GitHub
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
@@ -145,11 +153,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <section className="section" id="trayectoria" aria-labelledby="t-tray">
         <div className="container">
           <div className="section-head"><h2 id="t-tray" data-split>{h.path.title}</h2></div>
-          <ol className="timeline">
-            {h.path.items.map((it) => (
-              <li key={it.org} data-rv><time className="mono">{it.time}</time><b>{it.org}</b><span>{it.role}</span></li>
-            ))}
-          </ol>
+          <RoadTimeline items={h.path.items} startLabel={h.path.start} endLabel={h.path.end} />
         </div>
       </section>
 
@@ -175,7 +179,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
           <div className="socials" data-rv>
             <a className="btn" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" data-magnetic>LinkedIn<Icon name="arrow-right-up-linear" size={18} /></a>
-            <a className="btn" href={LINKS.github} target="_blank" rel="noopener noreferrer" data-magnetic>GitHub<Icon name="arrow-right-up-linear" size={18} /></a>
+            <a className="btn" href={LINKS.github} target="_blank" rel="noopener noreferrer" data-magnetic><Icon name="github" size={18} />GitHub<Icon name="arrow-right-up-linear" size={18} /></a>
           </div>
         </div>
       </section>
